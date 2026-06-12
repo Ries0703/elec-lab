@@ -1,0 +1,20 @@
+LAB REPORT TEMPLATE
+1. Lab Title (e.g., Lab 1, Lab 2, ...)
+2. Personal Information: GroupID, ClassID, Full Name, and StudentID
+3. Lab Content:
+• Brief description of the requirements for each exercise.
+• Evidence photos of the implemented circuit for each exercise (ensure appropriate
+image size).
+• Obtained results and evidence photos of the measurements (e.g., multimeter
+readings, oscilloscope screens, etc.).
+• Explanation of the obtained results.
+• Conclusion regarding the circuit (functionality, stability, areas for improvement, etc.),
+and a comparison between the practical and theoretical results. (Present data and
+results clearly and readably, for example, by using tables).
+4. Additional requirements
+• Workspace Cleanup: Turn off all equipment, organize the components, and clean up
+your workspace before leaving the lab.
+• Name format: GroupXX_StudentID_LabXX.pdf
+• File type: .pdf
+• Submit the report on time: Late submissions will result in a grade deduction.
+•

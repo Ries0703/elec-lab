@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <defs>
+    <style>
+      .title { font: 700 32px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill: #111; }
+      .label { font: 600 18px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill: #111; }
+      .small { font: 500 16px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill: #222; }
+      .tiny { font: 500 14px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill: #333; }
+      .muted { fill: #6b7280; font: 500 14px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      .stroke { stroke: #111827; stroke-width: 3; fill: none; }
+      .wire { stroke-width: 6; fill: none; stroke-linecap: round; }
+      .bb { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 4; }
+      .rail { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 3; }
+      .chip { fill: #111827; stroke: #0f172a; stroke-width: 3; }
+      .pin { stroke: #e5e7eb; stroke-width: 3; }
+      .res { fill: #fff7ed; stroke: #9a3412; stroke-width: 3; }
+      .resText { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7c2d12; }
+      .box { fill: #ffffff; stroke: #e5e7eb; stroke-width: 3; }
+      .warn { fill: #fef3c7; stroke: #f59e0b; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <!-- Header -->
+  <text x="60" y="70" class="title">Exercise 2 — R-2R Ladder DAC (Illustrative breadboard layout)</text>
+
+  <!-- Small honesty badge (kept minimal so it doesn't dominate the figure) -->
+  <rect x="920" y="92" width="420" height="44" rx="22" class="warn"/>
+  <text x="940" y="121" class="small">Illustration only — no real breadboard photo provided (academic honesty).</text>
+
+  <!-- Breadboard -->
+  <rect x="70" y="190" width="860" height="520" rx="28" class="bb"/>
+  <rect x="95" y="220" width="810" height="60" rx="18" class="rail"/>
+  <rect x="95" y="620" width="810" height="60" rx="18" class="rail"/>
+  <text x="110" y="257" class="small">+15V rail</text>
+  <text x="110" y="657" class="small">-15V / GND rail</text>
+
+  <!-- Center trench -->
+  <line x1="500" y1="290" x2="500" y2="610" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <text x="520" y="320" class="muted">breadboard trench</text>
+
+  <!-- Op-amp block (LM741) -->
+  <rect x="560" y="380" width="260" height="180" rx="16" class="chip"/>
+  <text x="590" y="420" class="label" fill="#e5e7eb">LM741</text>
+  <text x="590" y="450" class="tiny" fill="#e5e7eb">Inverting summer</text>
+  <line x1="560" y1="440" x2="530" y2="440" class="pin"/>
+  <text x="460" y="446" class="tiny">(-) input</text>
+  <line x1="560" y1="500" x2="530" y2="500" class="pin"/>
+  <text x="460" y="506" class="tiny">(+) input → GND</text>
+  <line x1="820" y1="470" x2="860" y2="470" class="pin"/>
+  <text x="875" y="476" class="tiny">Vo (output)</text>
+
+  <!-- (+) input to GND wire -->
+  <path d="M530 500 C 470 520, 360 560, 220 640" class="wire" stroke="#0ea5e9"/>
+  <circle cx="220" cy="640" r="10" fill="#0ea5e9"/>
+  <text x="200" y="678" class="tiny">GND</text>
+
+  <!-- RF feedback resistor -->
+  <rect x="730" y="330" width="110" height="34" rx="10" class="res"/>
+  <text x="748" y="353" class="resText">RF 10k</text>
+  <path d="M840 347 C 900 360, 900 420, 860 470" class="wire" stroke="#22c55e"/>
+  <path d="M730 347 C 650 360, 600 400, 560 440" class="wire" stroke="#22c55e"/>
+
+  <!-- Vref source -->
+  <rect x="980" y="220" width="340" height="170" rx="18" class="box"/>
+  <text x="1005" y="258" class="label">Vref &amp; switches</text>
+  <text x="1005" y="290" class="small">Vref = 5V</text>
+  <text x="1005" y="320" class="tiny">S1..S4 connect each bit to 5V (logic 1) or GND (logic 0)</text>
+
+  <!-- Switches -->
+  <g transform="translate(1005,340)">
+    <rect x="0" y="0" width="300" height="40" rx="10" class="box"/>
+    <text x="12" y="26" class="small">S1</text>
+    <line x1="70" y1="20" x2="150" y2="20" class="stroke"/>
+    <circle cx="165" cy="20" r="8" fill="#111827"/>
+    <text x="190" y="26" class="tiny">bit0 (LSB)</text>
+
+    <rect x="0" y="52" width="300" height="40" rx="10" class="box"/>
+    <text x="12" y="78" class="small">S2</text>
+    <line x1="70" y1="72" x2="150" y2="72" class="stroke"/>
+    <circle cx="165" cy="72" r="8" fill="#111827"/>
+    <text x="190" y="78" class="tiny">bit1</text>
+
+    <rect x="0" y="104" width="300" height="40" rx="10" class="box"/>
+    <text x="12" y="130" class="small">S3</text>
+    <line x1="70" y1="124" x2="150" y2="124" class="stroke"/>
+    <circle cx="165" cy="124" r="8" fill="#111827"/>
+    <text x="190" y="130" class="tiny">bit2</text>
+
+    <rect x="0" y="156" width="300" height="40" rx="10" class="box"/>
+    <text x="12" y="182" class="small">S4</text>
+    <line x1="70" y1="176" x2="150" y2="176" class="stroke"/>
+    <circle cx="165" cy="176" r="8" fill="#111827"/>
+    <text x="190" y="182" class="tiny">bit3 (MSB)</text>
+  </g>
+
+  <!-- R-2R ladder (schematic-ish on breadboard area) -->
+  <text x="120" y="320" class="label">R-2R ladder (R = 10kΩ, 2R = 20kΩ)</text>
+
+  <!-- Horizontal backbone resistors (R) -->
+  <g>
+    <rect x="140" y="470" width="110" height="34" rx="10" class="res"/>
+    <text x="166" y="493" class="resText">2R</text>
+
+    <rect x="260" y="470" width="110" height="34" rx="10" class="res"/>
+    <text x="298" y="493" class="resText">R</text>
+
+    <rect x="380" y="470" width="110" height="34" rx="10" class="res"/>
+    <text x="418" y="493" class="resText">R</text>
+
+    <rect x="500" y="470" width="110" height="34" rx="10" class="res"/>
+    <text x="538" y="493" class="resText">R</text>
+  </g>
+
+  <!-- Vertical branches (2R) with switches -->
+  <g>
+    <rect x="285" y="395" width="34" height="70" rx="10" class="res"/>
+    <text x="292" y="438" class="resText" transform="rotate(-90 292 438)">2R</text>
+
+    <rect x="405" y="395" width="34" height="70" rx="10" class="res"/>
+    <text x="412" y="438" class="resText" transform="rotate(-90 412 438)">2R</text>
+
+    <rect x="525" y="395" width="34" height="70" rx="10" class="res"/>
+    <text x="532" y="438" class="resText" transform="rotate(-90 532 438)">2R</text>
+
+    <rect x="645" y="395" width="34" height="70" rx="10" class="res"/>
+    <text x="652" y="438" class="resText" transform="rotate(-90 652 438)">2R</text>
+  </g>
+
+  <!-- Ladder wires to (-) input -->
+  <path d="M610 487 C 650 490, 690 485, 730 470" class="wire" stroke="#ef4444"/>
+  <path d="M730 470 C 760 470, 800 470, 860 470" class="wire" stroke="#ef4444"/>
+  <circle cx="610" cy="487" r="10" fill="#ef4444"/>
+  <text x="565" y="520" class="tiny">ladder output</text>
+
+  <!-- Wires from switches to ladder branches (color-coded bits) -->
+  <path d="M1180 402 C 1000 390, 820 380, 662 395" class="wire" stroke="#8b5cf6"/>
+  <path d="M1180 454 C 1000 440, 820 430, 542 395" class="wire" stroke="#f97316"/>
+  <path d="M1180 506 C 1000 490, 820 480, 422 395" class="wire" stroke="#14b8a6"/>
+  <path d="M1180 558 C 1000 540, 820 520, 302 395" class="wire" stroke="#0ea5e9"/>
+  <text x="1210" y="405" class="tiny">S1</text>
+  <text x="1210" y="457" class="tiny">S2</text>
+  <text x="1210" y="509" class="tiny">S3</text>
+  <text x="1210" y="561" class="tiny">S4</text>
+
+  <!-- Power rails to op-amp -->
+  <path d="M240 248 C 420 250, 540 270, 590 380" class="wire" stroke="#22c55e"/>
+  <text x="240" y="230" class="tiny">+15V</text>
+  <path d="M260 650 C 460 640, 560 610, 590 560" class="wire" stroke="#3b82f6"/>
+  <text x="240" y="692" class="tiny">-15V</text>
+
+  <!-- Output to measurement -->
+  <rect x="980" y="430" width="340" height="250" rx="18" class="box"/>
+  <text x="1005" y="468" class="label">Measurement</text>
+  <text x="1005" y="500" class="small">Use multimeter to measure Vo</text>
+  <text x="1005" y="528" class="tiny">Reference: GND</text>
+  <path d="M860 470 C 940 500, 990 520, 1040 580" class="wire" stroke="#ef4444"/>
+  <circle cx="1040" cy="580" r="10" fill="#ef4444"/>
+  <text x="1060" y="587" class="tiny">Vo probe</text>
+  <path d="M220 640 C 420 720, 760 720, 1020 620" class="wire" stroke="#0ea5e9"/>
+  <circle cx="1020" cy="620" r="10" fill="#0ea5e9"/>
+  <text x="1040" y="627" class="tiny">GND probe</text>
+
+  <!-- Footer note -->
+  <text x="70" y="760" class="muted">Tip: Keep all resistors as close as possible, use common ground, and verify Vref ≈ 5.00V for best accuracy.</text>
+</svg>
